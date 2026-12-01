@@ -1,0 +1,305 @@
+# If you come from bash you might have to change your $PATH.
+export PATH="$HOME/.cargo/bin:$HOME/.local/bin:$HOME/bin:/usr/local/bin:$PATH"
+export BROWSER=/usr/bin/firefox
+
+export PYENV_ROOT="$HOME/.pyenv"
+[[ -d "$PYENV_ROOT/bin" ]] && export PATH="$PYENV_ROOT/bin:$PATH"
+eval "$(pyenv init - zsh)"
+
+# Shell behavior.
+HISTFILE="$HOME/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=10000
+
+setopt autocd
+setopt autopushd
+setopt pushdignoredups
+setopt pushdsilent
+setopt extendedglob
+setopt hist_ignore_all_dups
+setopt hist_reduce_blanks
+setopt inc_append_history
+
+# Editing keybindings.
+bindkey -e
+bindkey '^A' beginning-of-line
+bindkey '^E' end-of-line
+
+if [[ -x "$HOME/.local/bin/nvim" ]]; then
+  export EDITOR="$HOME/.local/bin/nvim"
+  export VISUAL="$HOME/.local/bin/nvim"
+  alias nvim="$HOME/.local/bin/nvim"
+else
+  export EDITOR="${EDITOR:-vi}"
+  export VISUAL="${VISUAL:-$EDITOR}"
+fi
+
+# Zsh completions and plugins without Oh My Zsh.
+autoload -Uz compinit
+if [[ ! -d "$HOME/.cache/zsh" ]]; then
+  mkdir -p "$HOME/.cache/zsh"
+fi
+zstyle ':completion:*' menu select
+zstyle ':completion:*' use-cache on
+zstyle ':completion:*' cache-path "$HOME/.cache/zsh"
+zstyle ':completion:*' matcher-list \
+  '' \
+  'm:{a-zA-Z}={A-Za-z}' \
+  'r:|[._-]=* r:|=*' \
+  'l:|=* r:|=*'
+zstyle ':completion:*' squeeze-slashes true
+zstyle ':completion:*' special-dirs true
+zstyle ':completion:*:cd:*' ignore-parents parent pwd
+compinit -d "$HOME/.cache/zsh/.zcompdump"
+
+# zsh-autosuggestions reads this while the plugin is loaded.
+# Use ANSI color 8, mapped by Kitty to the muted terminal gray.
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
+
+if [[ -r "$HOME/.config/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh" ]]; then
+  source "$HOME/.config/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh"
+fi
+
+eval "$(starship init zsh)"
+
+# Keep Ghostty tabs short; Kitty retains its own title handling.
+if [[ ${TERM_PROGRAM:-} == ghostty ]]; then
+  _ghostty_tab_directory() {
+    local directory=${PWD:t}
+    [[ $PWD == $HOME ]] && directory='~'
+    [[ $PWD == / ]] && directory='/'
+    REPLY=${directory//[[:cntrl:]]/}
+  }
+
+  _ghostty_tab_precmd() {
+    _ghostty_tab_directory
+    print -rn -- $'\e]2;'"$REPLY"$'\a'
+  }
+
+  _ghostty_tab_preexec() {
+    local -a words
+    local command_name
+    words=("${(z)1}")
+    command_name=${words[1]:t}
+    command_name=${command_name//[[:cntrl:]]/}
+    _ghostty_tab_directory
+    print -rn -- $'\e]2;'"$REPLY${command_name:+ · $command_name}"$'\a'
+  }
+
+  autoload -Uz add-zsh-hook
+  add-zsh-hook precmd _ghostty_tab_precmd
+  add-zsh-hook preexec _ghostty_tab_preexec
+fi
+
+if command -v zoxide >/dev/null 2>&1; then
+  eval "$(zoxide init zsh)"
+fi
+
+if command -v register-python-argcomplete >/dev/null 2>&1 && command -v cdk >/dev/null 2>&1; then
+  eval "$(register-python-argcomplete cdk)"
+fi
+
+# Brighter command-line colors inspired by the dotfiles zshrc.
+ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets pattern)
+typeset -gA ZSH_HIGHLIGHT_STYLES
+ZSH_HIGHLIGHT_STYLES[default]=fg=15
+ZSH_HIGHLIGHT_STYLES[command]=fg=12,bold
+ZSH_HIGHLIGHT_STYLES[builtin]=fg=12,bold
+ZSH_HIGHLIGHT_STYLES[function]=fg=12,bold
+ZSH_HIGHLIGHT_STYLES[alias]=fg=12,bold
+ZSH_HIGHLIGHT_STYLES[hashed-command]=fg=12,bold
+ZSH_HIGHLIGHT_STYLES[unknown-token]=fg=9,underline
+ZSH_HIGHLIGHT_STYLES[reserved-word]=fg=12,bold
+ZSH_HIGHLIGHT_STYLES[arg0]=fg=12,bold
+ZSH_HIGHLIGHT_STYLES[suffix-alias]=fg=12,underline
+ZSH_HIGHLIGHT_STYLES[global-alias]=fg=12,bold
+ZSH_HIGHLIGHT_STYLES[precommand]=fg=12,underline
+ZSH_HIGHLIGHT_STYLES[commandseparator]=fg=14,bold
+ZSH_HIGHLIGHT_STYLES[path]=fg=#7DD3FC,bold
+ZSH_HIGHLIGHT_STYLES[path_pathseparator]=fg=#4B9BBB
+ZSH_HIGHLIGHT_STYLES[autodirectory]=fg=#7DD3FC,bold,underline
+ZSH_HIGHLIGHT_STYLES[single-hyphen-option]=fg=#E6A15F
+ZSH_HIGHLIGHT_STYLES[double-hyphen-option]=fg=#E6A15F
+ZSH_HIGHLIGHT_STYLES[single-quoted-argument]=fg=#A6E3A1
+ZSH_HIGHLIGHT_STYLES[double-quoted-argument]=fg=#A6E3A1
+ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]=fg=#A6E3A1
+ZSH_HIGHLIGHT_STYLES[globbing]=fg=13,bold
+ZSH_HIGHLIGHT_STYLES[history-expansion]=fg=12,bold
+ZSH_HIGHLIGHT_STYLES[command-substitution]=none
+ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]=fg=13,bold
+ZSH_HIGHLIGHT_STYLES[process-substitution]=none
+ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]=fg=13,bold
+ZSH_HIGHLIGHT_STYLES[assign]=fg=15
+ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]=fg=15,bold
+ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]=fg=15,bold
+ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]=fg=15,bold
+ZSH_HIGHLIGHT_STYLES[redirection]=fg=14,bold
+ZSH_HIGHLIGHT_STYLES[comment]=fg=8,bold
+ZSH_HIGHLIGHT_STYLES[bracket-error]=fg=9,bold
+ZSH_HIGHLIGHT_STYLES[bracket-level-1]=fg=14,bold
+ZSH_HIGHLIGHT_STYLES[bracket-level-2]=fg=12,bold
+ZSH_HIGHLIGHT_STYLES[bracket-level-3]=fg=13,bold
+ZSH_HIGHLIGHT_STYLES[bracket-level-4]=fg=15,bold
+ZSH_HIGHLIGHT_STYLES[bracket-level-5]=fg=10,bold
+ZSH_HIGHLIGHT_STYLES[cursor-matchingbracket]=standout
+
+if [[ -r "$HOME/.config/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh" ]]; then
+  source "$HOME/.config/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+fi
+
+
+# Display Pokemon-colorscripts
+# Project page: https://gitlab.com/phoneybadger/pokemon-colorscripts#on-other-distros-and-macos
+#pokemon-colorscripts --no-title -s -r #without fastfetch
+#pokemon-colorscripts --no-title -s -r | fastfetch -c $HOME/.config/fastfetch/config-pokemon.jsonc --logo-type file-raw --logo-height 10 --logo-width 5 --logo -
+
+# fastfetch. Will be disabled if above colorscript was chosen to install
+# fastfetch -c $HOME/.config/fastfetch/config-compact.jsonc
+
+# Set-up icons for files/directories in terminal using lsd
+_aurean_ls_colors_parts=("${(@s.:.)LS_COLORS}")
+_aurean_ls_colors_parts=("${(@)_aurean_ls_colors_parts:#di=*}")
+_aurean_ls_colors_parts=("${(@)_aurean_ls_colors_parts:#ow=*}")
+_aurean_ls_colors_parts=("${(@)_aurean_ls_colors_parts:#tw=*}")
+_aurean_ls_colors_parts=("${(@)_aurean_ls_colors_parts:#ln=*}")
+_aurean_ls_colors_parts=("${(@)_aurean_ls_colors_parts:#or=*}")
+_aurean_ls_colors_parts=("${(@)_aurean_ls_colors_parts:#mi=*}")
+_aurean_ls_colors_parts=("${(@)_aurean_ls_colors_parts:#ex=*}")
+_aurean_ls_colors_parts=("${(@)_aurean_ls_colors_parts:#\*.sh=*}")
+_aurean_ls_colors_parts=("${(@)_aurean_ls_colors_parts:#\*.bash=*}")
+_aurean_ls_colors_parts=("${(@)_aurean_ls_colors_parts:#\*.zsh=*}")
+export LS_COLORS="di=1;38;2;125;211;252:ln=1;38;2;176;184;196:or=1;38;2;176;184;196:mi=1;38;2;176;184;196:ow=1;38;2;125;211;252:tw=1;38;2;125;211;252:ex=1;38;2;112;180;137:*.sh=1;38;2;112;180;137:*.bash=1;38;2;112;180;137:*.zsh=1;38;2;112;180;137:${(j.:.)_aurean_ls_colors_parts}"
+unset _aurean_ls_colors_parts
+zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
+alias ll="env LS_COLORS='di=1;38;2;88;166;255:ln=38;2;188;140;255:or=38;2;248;81;73:mi=38;2;248;81;73:ex=1;38;2;63;185;80:*.sh=38;2;63;185;80:*.bash=38;2;63;185;80:*.zsh=38;2;63;185;80:*.gz=38;2;210;153;34:*.zip=38;2;210;153;34:*.xz=38;2;210;153;34:*.json=38;2;188;140;255:*.log=38;2;139;148;158' lsd --config-file '$HOME/.config/lsd/ll.yaml' --group-dirs first --sort time --long --date relative --git"
+alias cl='clear'
+alias gs='git status'
+alias nt='nautilus . &'
+untar() {
+  if [[ $# -ne 1 || ! -f "$1" || ( "$1" != *.tar.gz && "$1" != *.tgz ) ]]; then
+    printf 'Uso: untar archivo.tar.gz (o archivo.tgz)\n' >&2
+    return 1
+  fi
+  local nombre="${1:t}" destino
+  destino="${nombre%.tar.gz}"
+  destino="${destino%.tgz}"
+  mkdir -- "$destino" || return 1
+  tar -xzf "$1" -C "$destino"
+}
+alias zed='zed --new'
+alias rlfx='$HOME/.scripts/rlfx.sh'
+alias l='ls -l'
+alias la='ls -a'
+alias lla='ls -la'
+alias lt='ls --tree'
+
+aresrun() {
+  if [[ $# -ne 1 || "$1" == "-h" || "$1" == "--help" ]]; then
+    print "usage: aresrun <binary>"
+    print "output: <binary>_ares_decompiled/"
+    return 2
+  fi
+
+  local input="$1"
+  if [[ ! -f "$input" ]]; then
+    print -u2 "aresrun: binary not found: $input"
+    return 1
+  fi
+
+  local script="$HOME/.scripts/ares_decompile.sh"
+  if [[ ! -x "$script" ]]; then
+    print -u2 "aresrun: executable script not found: $script"
+    return 1
+  fi
+
+  local input_abs="${input:A}"
+  local output_dir="${input_abs:h}/${input_abs:t}_ares_decompiled"
+  "$script" --cloud 2.4.4 --ads-features "$input_abs" "$output_dir"
+}
+
+typora() {
+  command typora "$@" >/dev/null 2>&1 &!
+}
+if command -v batcat >/dev/null 2>&1; then
+  alias cat='batcat --paging=never'
+elif command -v bat >/dev/null 2>&1; then
+  alias cat='bat --paging=never'
+fi
+export JAVA_HOME=/usr/local/jdk-25
+export PATH=$JAVA_HOME/bin:$PATH
+
+decomghidra() {
+  if [[ $# -lt 1 || "$1" == "-h" || "$1" == "--help" ]]; then
+    print "usage: decomghidra <binary> [output.c]"
+    print "example: decomghidra ./chall ./chall_decompiled.c"
+    return 2
+  fi
+
+  local input="$1"
+  if [[ ! -f "$input" ]]; then
+    print -u2 "decomghidra: binary not found: $input"
+    return 1
+  fi
+
+  local ghidra_headless="${GHIDRA_HEADLESS:-$HOME/Ghidra/ghidra_12.1_PUBLIC/support/analyzeHeadless}"
+  if [[ ! -x "$ghidra_headless" ]]; then
+    ghidra_headless="$(command -v analyzeHeadless 2>/dev/null)"
+  fi
+  if [[ -z "$ghidra_headless" || ! -x "$ghidra_headless" ]]; then
+    print -u2 "decomghidra: analyzeHeadless not found. Set GHIDRA_HEADLESS=/path/to/analyzeHeadless"
+    return 1
+  fi
+
+  local script_dir="$HOME/.ghidra_scripts"
+  if [[ ! -f "$script_dir/DecompileAll.java" ]]; then
+    print -u2 "decomghidra: missing $script_dir/DecompileAll.java"
+    return 1
+  fi
+
+  local base="${input:t:r}"
+  local input_abs="${input:A}"
+  local input_dir="${input_abs:h}"
+  local output_file="${2:-$input_dir/${base}_decompiled.c}"
+  local output_abs="${output_file:A}"
+  local output_parent="${output_abs:h}"
+
+  if [[ ! -d "$output_parent" ]]; then
+    print -u2 "decomghidra: output directory does not exist: $output_parent"
+    return 1
+  fi
+
+  local project_dir="$(mktemp -d /tmp/decomghidra.XXXXXX)" || return 1
+  local project_name="decomghidra_${base//[^A-Za-z0-9_.-]/_}_$$"
+
+  "$ghidra_headless" "$project_dir" "$project_name" \
+    -import "$input_abs" \
+    -overwrite \
+    -scriptPath "$script_dir" \
+    -postScript DecompileAll.java "$output_abs" \
+    -deleteProject
+  local ret=$?
+  if [[ "$project_dir" == /tmp/decomghidra.* ]]; then
+    rm -rf -- "$project_dir"
+  fi
+  return $ret
+}
+export PATH="$HOME/.npm-global/bin:$PATH"
+
+# opencode
+export PATH="$HOME/.opencode/bin:$PATH"
+alias oc='opencode'
+
+# Follow a container's logs on the Penumbra selected in cdk. Reads the json log
+# file directly: there, logrotate's copytruncate breaks docker logs -f / -n.
+# Usage: plogs [container] [lines]   e.g. plogs | grep -i php2shell
+plogs() {
+  local cfg=~/.cdk_config/config.json sel
+  sel=$(jq -r '.general.selected_penumbra' $cfg)
+  ssh -t -i "$(jq -r --arg s $sel '.penumbras[$s].ssh_cert' $cfg)" \
+    "$(jq -r --arg s $sel '.penumbras[$s].ssh_user + "@" + .penumbras[$s].hostname' $cfg)" \
+    "sudo tail -F -n ${2:-1} \"\$(sudo docker inspect -f '{{.LogPath}}' ${1:-analyzer-abram-rules})\" | jq --unbuffered -rj .log"
+}
+
+
+# Added by Antigravity CLI installer
+export PATH="/home/laureano.olocco/.local/bin:$PATH"

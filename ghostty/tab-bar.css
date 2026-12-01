@@ -1,0 +1,39 @@
+/* Kitty-inspired GTK tabs. Only applies to Ghostty via gtk-custom-css. */
+tabbar .box,
+toolbarview > .top-bar tabbar .box {
+  background-color: #0d1117;
+  box-shadow: none;
+}
+
+tabbar tabbox {
+  padding: 4px 2px;
+}
+
+tabbar tabbox > separator {
+  opacity: 0;
+}
+
+tabbar tab {
+  min-height: 22px;
+  padding: 2px 8px;
+  border-radius: 5px 5px 0 0;
+  background-color: #161b22;
+  color: #8b949e;
+}
+
+tabbar tab:hover {
+  background-color: #30363d;
+  color: #c9d1d9;
+}
+
+tabbar tab:selected,
+tabbar tab:selected:hover,
+tabbar tab:selected:active {
+  background-color: #1c2a3a;
+  color: #c9d1d9;
+  box-shadow: inset 0 -2px #4a4eb4;
+}
+
+tabbar tab .tab-title {
+  font-weight: bold;
+}

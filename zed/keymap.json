@@ -4,17 +4,15 @@
     "bindings": {
       "alt-left": "pane::ActivatePreviousItem",
       "alt-right": "pane::ActivateNextItem",
+      "alt-h": "pane::ActivatePreviousItem",
+      "alt-l": "pane::ActivateNextItem",
       "alt-c": "pane::CloseActiveItem",
-      "alt-q": "zed::Quit",
+      "alt-q": "git_panel::Toggle",
       "alt-e": "project_panel::ToggleFocus",
       "alt-f": "file_finder::Toggle",
       "alt-w": "pane::DeploySearch",
-      "alt-[": "multi_workspace::ToggleWorkspaceSidebar",
-      "alt-p": "workspace::ToggleRightDock",
-      "alt-g g": "git_panel::ToggleFocus",
-      "alt-g p": "git::Push",
+      "alt-]": "multi_workspace::ToggleWorkspaceSidebar",
       "ctrl-p": null,
-      "ctrl-shift-c": null,
       "ctrl-shift-g": null,
       "ctrl-alt-b": null,
       "ctrl-~": null,
@@ -28,22 +26,87 @@
     }
   },
   {
+    "context": "EmptyPane || SharedScreen",
+    "bindings": {
+      "tab": "tab_switcher::Toggle",
+      "shift-tab": ["tab_switcher::Toggle", { "select_last": true }],
+      "space c": "pane::CloseActiveItem",
+      "space a": "agent::Toggle",
+      "space e": "project_panel::Toggle",
+      "space g": "git_panel::Toggle",
+      "space p": "git::Push",
+      "space f": null,
+      "space f f": "file_finder::Toggle",
+      "space f w": "pane::DeploySearch"
+    }
+  },
+  {
     "context": "GitPanel",
     "bindings": {
-      "alt-g g": "workspace::ToggleLeftDock",
-      "alt-g p": "git::Push"
+      "alt-q": "git_panel::Close",
+      "space": null,
+      "space a": "agent::Toggle",
+      "space g": "workspace::ToggleLeftDock",
+      "space p": "git::Push",
+      "space e": "project_panel::Toggle"
+    }
+  },
+  {
+    "context": "GitPanel && ChangesList && !GitBranchSelector && !GitRepositorySelector",
+    "bindings": {
+      "space": null,
+      "ctrl-enter": "git::ViewFile",
+      "space a": "agent::Toggle",
+      "space g": "workspace::ToggleLeftDock",
+      "space p": "git::Push",
+      "space e": "project_panel::Toggle",
+      "shift-a": "git::StageAll",
+      "shift-u": "git::UnstageAll",
+      "a": "git::StageFile",
+      "g t": "git::ToggleStaged",
+      "u": "git::UnstageFile",
+      "g r": ["git::RestoreFile", { "skip_prompt": false }],
+      "g c": "git::Commit",
+      "g p": "git::Push"
+    }
+  },
+  {
+    "context": "GitPanel > Editor && vim_mode == normal",
+    "bindings": {
+      "space": null,
+      "space a": "agent::Toggle",
+      "space g": "workspace::ToggleLeftDock",
+      "space p": "git::Push",
+      "space e": "project_panel::Toggle"
     }
   },
   {
     "context": "ProjectPanel",
     "bindings": {
-      "alt-e": "workspace::ToggleLeftDock"
+      "alt-e": "workspace::ToggleRightDock"
     }
   },
   {
     "context": "ProjectPanel && not_editing",
     "bindings": {
-      "space": "project_panel::Open"
+      "space a": "agent::Toggle",
+      "space v": "git::Diff",
+      "space e": "workspace::ToggleRightDock",
+      "space g": "git_panel::ToggleFocus",
+      "space p": "git::Push",
+      "a": "project_panel::NewFile",
+      "shift-a": "project_panel::NewDirectory",
+      "d": ["project_panel::Trash", { "skip_prompt": false }],
+      "r": "project_panel::Rename",
+      "y": "project_panel::Copy",
+      "x": "project_panel::Cut",
+      "p": "project_panel::Paste",
+      "q": "workspace::ToggleRightDock",
+      "e": ["workspace::IncreaseActiveDockSize", { "px": 100 }],
+      "shift-e": ["workspace::DecreaseActiveDockSize", { "px": 100 }],
+      "=": "workspace::ResetActiveDockSize",
+      "f f": "file_finder::Toggle",
+      "f w": "project_panel::NewSearchInDirectory"
     }
   },
   {
@@ -59,12 +122,175 @@
     }
   },
   {
+    "context": "ProjectSearchBar",
+    "bindings": {
+      "escape": "pane::CloseActiveItem"
+    }
+  },
+  {
+    "context": "ProjectSearchBar > Editor",
+    "bindings": {
+      "escape": "pane::CloseActiveItem"
+    }
+  },
+  {
+    "context": "ProjectSearchView",
+    "bindings": {
+      "escape": "pane::CloseActiveItem",
+      "space f": null,
+      "space f f": "file_finder::Toggle",
+      "space f w": "pane::DeploySearch"
+    }
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "ctrl-shift-up": ["editor::AddSelectionAbove", { "skip_soft_wrap": true }],
+      "ctrl-shift-down": ["editor::AddSelectionBelow", { "skip_soft_wrap": true }],
+      "alt-shift-up": null,
+      "alt-shift-down": null
+    }
+  },
+  {
     "context": "Editor && vim_mode == normal",
     "bindings": {
       "tab": "tab_switcher::Toggle",
       "shift-tab": ["tab_switcher::Toggle", { "select_last": true }],
       "ctrl-alt-k": "editor::AddSelectionAbove",
-      "ctrl-alt-j": "editor::AddSelectionBelow"
+      "ctrl-alt-j": "editor::AddSelectionBelow",
+      "alt-j": "editor::MoveLineDown",
+      "alt-k": "editor::MoveLineUp",
+      "d": ["workspace::SendKeystrokes", "\" _ d"],
+      "space d": "vim::PushDelete",
+      "space z": "editor::ToggleFold",
+      "z a": null,
+      "space w": "workspace::Save",
+      "space q": "pane::CloseActiveItem",
+      "space shift-q": "zed::Quit",
+      "space n": "workspace::NewFile",
+      "space c": "pane::CloseActiveItem",
+      "space a": "agent::Toggle",
+      "space v": "git::Diff",
+      "space /": ["editor::ToggleComments", { "advance_downwards": false }],
+      "space e": "project_panel::Toggle",
+      "space o": "editor::OpenExcerpts",
+      "space f f": "file_finder::Toggle",
+      "space f shift-f": "file_finder::Toggle",
+      "space f b": "tab_switcher::ToggleAll",
+      "space f c": "pane::DeploySearch",
+      "space f shift-c": "command_palette::Toggle",
+      "space f k": "zed::OpenKeymap",
+      "space f o": "projects::OpenRecent",
+      "space f s": "file_finder::Toggle",
+      "space f t": "theme_selector::Toggle",
+      "space f w": "pane::DeploySearch",
+      "space b c": "pane::CloseActiveItem",
+      "space b shift-c": "pane::CloseAllItems",
+      "space b l": ["pane::CloseItemsToTheLeft", { "close_pinned": false }],
+      "space b r": ["pane::CloseItemsToTheRight", { "close_pinned": false }],
+      "space b p": "pane::ActivatePreviousItem",
+      "space b n": "pane::ActivateNextItem",
+      "space l a": "editor::ToggleCodeActions",
+      "space l d": "editor::Hover",
+      "space l shift-d": "diagnostics::Deploy",
+      "space l f": "editor::Format",
+      "space l r": "editor::Rename",
+      "space l shift-r": "editor::FindAllReferences",
+      "space l s": "outline::Toggle",
+      "space l shift-g": "project_symbols::Toggle",
+      "space g": "git_panel::Toggle",
+      "space p": "git::Push",
+      "space t t": "terminal_panel::Toggle",
+      "space t f": "terminal_panel::Toggle",
+      "space t n": "workspace::NewTerminal",
+      "space x q": "diagnostics::Deploy",
+      "space x l": "diagnostics::Deploy",
+      "space u h": "editor::ToggleInlayHints",
+      "space u n": "editor::ToggleLineNumbers",
+      "space u t": "theme_selector::Toggle",
+      "space u w": "editor::ToggleSoftWrap",
+      "[ e": ["editor::GoToPreviousDiagnostic", { "severity": { "min": "error", "max": "error" } }],
+      "] e": ["editor::GoToDiagnostic", { "severity": { "min": "error", "max": "error" } }],
+      "[ w": ["editor::GoToPreviousDiagnostic", { "severity": { "min": "warning", "max": "warning" } }],
+      "] w": ["editor::GoToDiagnostic", { "severity": { "min": "warning", "max": "warning" } }],
+      "[ g": "editor::GoToPreviousHunk",
+      "] g": "editor::GoToHunk",
+      "ctrl-h": "workspace::ActivatePaneLeft",
+      "ctrl-j": "workspace::ActivatePaneDown",
+      "ctrl-k": "workspace::ActivatePaneUp",
+      "ctrl-l": "workspace::ActivatePaneRight",
+      "ctrl-up": "vim::ResizePaneUp",
+      "ctrl-down": "vim::ResizePaneDown",
+      "ctrl-left": "vim::ResizePaneLeft",
+      "ctrl-right": "vim::ResizePaneRight",
+      "|": "pane::SplitRight",
+      "\\": "pane::SplitDown"
+    }
+  },
+  {
+    "context": "Editor && vim_mode == visual",
+    "bindings": {
+      "d": ["workspace::SendKeystrokes", "\" _ d"],
+      "space d": "vim::VisualDelete",
+      "space a": "agent::Toggle",
+      "space /": ["editor::ToggleComments", { "advance_downwards": false }],
+      "space l a": "editor::ToggleCodeActions",
+      "space l f": "editor::Format",
+      "space e": "project_panel::Toggle",
+      "space g": "git_panel::Toggle",
+      "space p": "git::Push"
+    }
+  },
+  {
+    "context": "GitDiff > Editor && vim_mode == normal",
+    "bindings": {
+      "space": null,
+      "alt-h": "pane::ActivatePreviousItem",
+      "alt-l": "pane::ActivateNextItem",
+      "space c": "pane::CloseActiveItem",
+      "space a": "agent::Toggle",
+      "space e": "project_panel::Toggle",
+      "space g": "git_panel::Toggle",
+      "space p": "git::Push"
+    }
+  },
+  {
+    "context": "GitDiff > Editor && vim_mode == visual",
+    "bindings": {
+      "space": null,
+      "tab": "tab_switcher::Toggle",
+      "shift-tab": ["tab_switcher::Toggle", { "select_last": true }],
+      "alt-h": "pane::ActivatePreviousItem",
+      "alt-l": "pane::ActivateNextItem",
+      "space c": "pane::CloseActiveItem",
+      "space a": "agent::Toggle",
+      "space e": "project_panel::Toggle",
+      "space g": "git_panel::Toggle",
+      "space p": "git::Push"
+    }
+  },
+  {
+    "context": "GitDiff && !Editor",
+    "bindings": {
+      "tab": "tab_switcher::Toggle",
+      "shift-tab": ["tab_switcher::Toggle", { "select_last": true }],
+      "alt-h": "pane::ActivatePreviousItem",
+      "alt-l": "pane::ActivateNextItem",
+      "space c": "pane::CloseActiveItem",
+      "space a": "agent::Toggle",
+      "space e": "project_panel::Toggle"
+    }
+  },
+  {
+    "context": "!Terminal",
+    "bindings": {
+      "ctrl-shift-c": null
+    }
+  },
+  {
+    "context": "!Editor && !Terminal",
+    "bindings": {
+      "space a": "agent::Toggle"
     }
   },
   {
@@ -76,7 +302,7 @@
   {
     "context": "Editor && edit_prediction",
     "bindings": {
-      "alt-[": "multi_workspace::ToggleWorkspaceSidebar",
+      "alt-]": "multi_workspace::ToggleWorkspaceSidebar",
       "alt-l": "editor::AcceptEditPrediction"
     }
   }

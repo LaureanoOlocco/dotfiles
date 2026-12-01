@@ -3,16 +3,11 @@ return {
   opts = function(_, opts)
     vim.api.nvim_create_autocmd("ColorScheme", {
       callback = function()
-        local palette = {
-          base = {
-            bg = "#181818",
-            bg_alt = "#141414",
-            bg_hi = "#242424",
-            fg = "#D4D4D4",
-            fg_muted = "#7D7D7D",
-          },
-        }
-        local bg = palette.base.bg
+        local normal = vim.api.nvim_get_hl(0, { name = "Normal" })
+        local comment = vim.api.nvim_get_hl(0, { name = "Comment" })
+        local fg = normal.fg
+        local fg_muted = comment.fg or normal.fg
+        local bg = "NONE"
         vim.api.nvim_set_hl(0, "WinBar", { bg = bg, bold = true })
         vim.api.nvim_set_hl(0, "WinBarNC", { bg = bg })
         for _, group in ipairs(vim.fn.getcompletion("Aerial*", "highlight")) do
@@ -21,15 +16,16 @@ return {
           vim.api.nvim_set_hl(0, group, hl)
         end
         -- Neo-tree source selector
-        vim.api.nvim_set_hl(0, "NeoTreeTabActive", { fg = palette.base.fg, bg = palette.base.bg_hi, bold = true })
-        vim.api.nvim_set_hl(0, "NeoTreeTabInactive", { fg = palette.base.fg_muted, bg = palette.base.bg_alt })
-        vim.api.nvim_set_hl(0, "NeoTreeTabSeparatorActive", { fg = palette.base.bg_hi, bg = palette.base.bg_hi })
-        vim.api.nvim_set_hl(0, "NeoTreeTabSeparatorInactive", { fg = palette.base.bg_alt, bg = palette.base.bg_alt })
-        vim.api.nvim_set_hl(0, "NeoTreeSourceSelectorTabActive", { fg = palette.base.fg, bg = palette.base.bg_hi, bold = true })
-        vim.api.nvim_set_hl(0, "NeoTreeSourceSelectorTabInactive", { fg = palette.base.fg_muted, bg = palette.base.bg_alt })
-        vim.api.nvim_set_hl(0, "NeoTreeSourceSelectorTabSeparatorActive", { fg = palette.base.bg_hi, bg = palette.base.bg_hi })
-        vim.api.nvim_set_hl(0, "NeoTreeSourceSelectorTabSeparatorInactive", { fg = palette.base.bg_alt, bg = palette.base.bg_alt })
+        vim.api.nvim_set_hl(0, "NeoTreeTabActive", { fg = fg, bg = bg, bold = true })
+        vim.api.nvim_set_hl(0, "NeoTreeTabInactive", { fg = fg_muted, bg = bg })
+        vim.api.nvim_set_hl(0, "NeoTreeTabSeparatorActive", { fg = fg_muted, bg = bg })
+        vim.api.nvim_set_hl(0, "NeoTreeTabSeparatorInactive", { fg = fg_muted, bg = bg })
+        vim.api.nvim_set_hl(0, "NeoTreeSourceSelectorTabActive", { fg = fg, bg = bg, bold = true })
+        vim.api.nvim_set_hl(0, "NeoTreeSourceSelectorTabInactive", { fg = fg_muted, bg = bg })
+        vim.api.nvim_set_hl(0, "NeoTreeSourceSelectorTabSeparatorActive", { fg = fg_muted, bg = bg })
+        vim.api.nvim_set_hl(0, "NeoTreeSourceSelectorTabSeparatorInactive", { fg = fg_muted, bg = bg })
       end,
     })
+    return opts
   end,
 }

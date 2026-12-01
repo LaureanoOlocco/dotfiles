@@ -22,5 +22,13 @@ return {
         end,
       },
     },
+    git_status = {
+      window = {
+        mappings = {
+          ["<space>gc"] = "git_commit",
+          ["gc"] = "git_commit",
+        },
+      },
+    },
   },
 }

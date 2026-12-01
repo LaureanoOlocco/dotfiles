@@ -1,0 +1,24 @@
+#!/bin/sh
+set -eu
+
+tmp="${TMPDIR:-/tmp}/kitty-scrollback-nvim.$$"
+cleanup() {
+  rm -f "$tmp"
+}
+trap cleanup EXIT HUP INT TERM
+
+# Kitty sends scrollback on stdin. Strip terminal color/control sequences so
+# normal Neovim search finds log text exactly as displayed.
+perl -pe 's/\e\][^\a]*(?:\a|\e\\)//g; s/\e\[[0-?]*[ -\/]*[@-~]//g' > "$tmp"
+
+case "${1:-}" in
+  ''|*[!0-9]*) line_cmd='+normal! G' ;;
+  *) line_cmd="+$1" ;;
+esac
+
+/usr/bin/nvim -n -R \
+  +'setlocal readonly nomodifiable nomodified noswapfile nowrap' \
+  +'nnoremap <buffer> q :q<CR>' \
+  "$line_cmd" \
+  "$tmp" \
+  < /dev/tty

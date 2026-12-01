@@ -44,9 +44,24 @@ return {
         preset = "telescope",
       },
       win = {
-        input = { wo = { statusline = " " } },
-        list = { wo = { statusline = " " } },
-        preview = { wo = { statusline = " " } },
+        input = {
+          keys = {
+            ["<Tab>"] = { "cycle_win", mode = { "i", "n" } },
+          },
+          wo = { statusline = " " },
+        },
+        list = {
+          keys = {
+            ["<Tab>"] = "cycle_win",
+          },
+          wo = { statusline = " " },
+        },
+        preview = {
+          keys = {
+            ["<Tab>"] = "cycle_win",
+          },
+          wo = { statusline = " " },
+        },
       },
       layouts = {
         telescope = {

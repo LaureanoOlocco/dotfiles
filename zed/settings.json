@@ -7,12 +7,15 @@
 // custom settings, run `zed: open default settings` from the
 // command palette (cmd-shift-p / ctrl-shift-p)
 {
-  "cli_default_open_behavior": "existing_window",
+  "diff_view_style": "unified",
+  "show_edit_predictions": true,
+  "cli_default_open_behavior": "new_window",
   "project_panel": {
-    "dock": "left"
+    "dock": "right",
+    "show_diagnostics": "all"
   },
   "outline_panel": {
-    "dock": "left"
+    "dock": "right"
   },
   "collaboration_panel": {
     "dock": "left"
@@ -22,6 +25,13 @@
   },
   "agent_servers": {
     "claude-acp": {
+      "default_config_options": {
+        "ultracode": true,
+        "fast": true,
+        "mode": "acceptEdits",
+        "effort": "medium",
+        "model": "sonnet"
+      },
       "type": "registry"
     }
   },
@@ -30,10 +40,20 @@
     "enabled_in_text_threads": true
   },
   "format_on_save": "off",
+  "diagnostics": {
+    "button": true,
+    "include_warnings": true,
+    "inline": {
+      "enabled": false
+    }
+  },
   "agent": {
-    "sidebar_side": "right",
+    "threads_sidebar": {
+      "position": "right"
+    },
     "dock": "right",
     "default_profile": "write",
+    "commit_message_instructions": "Extract the ticket identifier from the current branch name (for example, CD-329) and prefix the generated commit message with it followed by a space. Preserve Zed's normal commit message style. If the branch has no ticket identifier, generate the message normally.",
     "tool_permissions": {
       "tools": {
         "move_path": {
@@ -45,9 +65,10 @@
       }
     },
     "default_model": {
-      "enable_thinking": false,
+      "effort": "low",
+      "enable_thinking": true,
       "provider": "openai",
-      "model": "gpt-5.5"
+      "model": "gpt-5.6-sol"
     },
     "favorite_models": [
       {
@@ -73,7 +94,7 @@
     ],
     "model_parameters": []
   },
-  "icon_theme": "Flow Dawn Light",
+  "icon_theme": "Flow Deep",
   "vim_mode": true,
   "terminal": {
     "font_size": 17.0,
@@ -85,20 +106,21 @@
   "minimap": {
     "show": "never"
   },
-  "buffer_font_family": "CaskaydiaCove Nerd Font Mono",
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_weight": 400,
   "tab_size": 5,
   "base_keymap": "VSCode",
   "ui_font_size": 17,
-  "buffer_font_size": 18,
+  "buffer_font_size": 19,
   "agent_ui_font_size": 22,
   "agent_buffer_font_size": 17,
   "theme": {
     "mode": "system",
     "light": "One Light",
-    "dark": "Cursor Dark",
+    "dark": "Jet Fighter Afterburner",
   },
   "file_types": {
-    "YAML": ["yaml", "yml"],
+    "YAML": ["yaml", "yml", "ytt"],
     "Yara": ["yar", "yara"]
   },
   "languages": {

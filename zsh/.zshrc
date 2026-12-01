@@ -140,60 +140,65 @@ if [ -f /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh ]; then
     ZSH_HIGHLIGHT_HIGHLIGHTERS=(main brackets pattern)
 
     # Elementos básicos
-    ZSH_HIGHLIGHT_STYLES[default]=none
-    ZSH_HIGHLIGHT_STYLES[unknown-token]=fg=red,underline
-    ZSH_HIGHLIGHT_STYLES[reserved-word]=fg=blue,bold        # if, then, else, etc
-    ZSH_HIGHLIGHT_STYLES[arg0]='fg=31,bold'             # Comandos principales (ls, cd, etc)
+    ZSH_HIGHLIGHT_STYLES[default]=fg=15
+    ZSH_HIGHLIGHT_STYLES[command]=fg=12,bold
+    ZSH_HIGHLIGHT_STYLES[builtin]=fg=12,bold
+    ZSH_HIGHLIGHT_STYLES[function]=fg=12,bold
+    ZSH_HIGHLIGHT_STYLES[alias]=fg=12,bold
+    ZSH_HIGHLIGHT_STYLES[hashed-command]=fg=12,bold
+    ZSH_HIGHLIGHT_STYLES[unknown-token]=fg=9,underline
+    ZSH_HIGHLIGHT_STYLES[reserved-word]=fg=12,bold        # if, then, else, etc
+    ZSH_HIGHLIGHT_STYLES[arg0]=fg=12,bold             # Comandos principales (ls, cd, etc)
 
     # Aliases y precomandos
-    ZSH_HIGHLIGHT_STYLES[suffix-alias]=fg=blue,underline
-    ZSH_HIGHLIGHT_STYLES[global-alias]=fg=blue,bold
-    ZSH_HIGHLIGHT_STYLES[precommand]=fg=blue,underline     # sudo, time, etc
+    ZSH_HIGHLIGHT_STYLES[suffix-alias]=fg=12,underline
+    ZSH_HIGHLIGHT_STYLES[global-alias]=fg=12,bold
+    ZSH_HIGHLIGHT_STYLES[precommand]=fg=12,underline     # sudo, time, etc
 
     # Separadores y rutas
-    ZSH_HIGHLIGHT_STYLES[commandseparator]=fg=cyan,bold    # ; && || |
-    ZSH_HIGHLIGHT_STYLES[path]=fg=208                     # Rutas de archivos
-    ZSH_HIGHLIGHT_STYLES[path_pathseparator]=fg=cyan
-    ZSH_HIGHLIGHT_STYLES[autodirectory]=fg=blue,underline
+    ZSH_HIGHLIGHT_STYLES[commandseparator]=fg=14,bold    # ; && || |
+    ZSH_HIGHLIGHT_STYLES[path]=fg=15                     # Rutas de archivos
+    ZSH_HIGHLIGHT_STYLES[path_pathseparator]=fg=8
+    ZSH_HIGHLIGHT_STYLES[autodirectory]=fg=15,underline
 
     # Opciones y argumentos
-    ZSH_HIGHLIGHT_STYLES[single-hyphen-option]=fg=208     # -a, -l, -r
-    ZSH_HIGHLIGHT_STYLES[double-hyphen-option]=fg=208     # --help, --version
+    ZSH_HIGHLIGHT_STYLES[single-hyphen-option]=fg=#E6A15F     # -a, -l, -r
+    ZSH_HIGHLIGHT_STYLES[double-hyphen-option]=fg=#E6A15F     # --help, --version
 
     # Strings y argumentos
-    ZSH_HIGHLIGHT_STYLES[single-quoted-argument]=fg=green
-    ZSH_HIGHLIGHT_STYLES[double-quoted-argument]=fg=green
-    ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]=fg=green
+    ZSH_HIGHLIGHT_STYLES[single-quoted-argument]=fg=#A6E3A1
+    ZSH_HIGHLIGHT_STYLES[double-quoted-argument]=fg=#A6E3A1
+    ZSH_HIGHLIGHT_STYLES[dollar-quoted-argument]=fg=#A6E3A1
 
     # Expansiones y sustituciones
-    ZSH_HIGHLIGHT_STYLES[globbing]=fg=magenta,bold         # *.txt, ?.log
-    ZSH_HIGHLIGHT_STYLES[history-expansion]=fg=blue,bold   # !!, !$
+    ZSH_HIGHLIGHT_STYLES[globbing]=fg=13,bold         # *.txt, ?.log
+    ZSH_HIGHLIGHT_STYLES[history-expansion]=fg=12,bold   # !!, !$
     ZSH_HIGHLIGHT_STYLES[command-substitution]=none
-    ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]=fg=magenta,bold
+    ZSH_HIGHLIGHT_STYLES[command-substitution-delimiter]=fg=13,bold
     ZSH_HIGHLIGHT_STYLES[process-substitution]=none
-    ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]=fg=magenta,bold
+    ZSH_HIGHLIGHT_STYLES[process-substitution-delimiter]=fg=13,bold
 
     # Variables y asignaciones
-    ZSH_HIGHLIGHT_STYLES[assign]=fg=yellow
-    ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]=fg=yellow,bold
-    ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]=fg=yellow,bold
-    ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]=fg=yellow,bold
+    ZSH_HIGHLIGHT_STYLES[assign]=fg=15
+    ZSH_HIGHLIGHT_STYLES[dollar-double-quoted-argument]=fg=15,bold
+    ZSH_HIGHLIGHT_STYLES[back-double-quoted-argument]=fg=15,bold
+    ZSH_HIGHLIGHT_STYLES[back-dollar-quoted-argument]=fg=15,bold
 
     # Redirecciones y descriptores
-    ZSH_HIGHLIGHT_STYLES[redirection]=fg=cyan,bold         # >, <, >>
+    ZSH_HIGHLIGHT_STYLES[redirection]=fg=14,bold         # >, <, >>
     ZSH_HIGHLIGHT_STYLES[named-fd]=none
     ZSH_HIGHLIGHT_STYLES[numeric-fd]=none
 
     # Comentarios
-    ZSH_HIGHLIGHT_STYLES[comment]=fg=240,bold              # Gris para comentarios
+    ZSH_HIGHLIGHT_STYLES[comment]=fg=8,bold              # Gris para comentarios
 
     # Brackets y paréntesis (colores en niveles)
-    ZSH_HIGHLIGHT_STYLES[bracket-error]=fg=red,bold
-    ZSH_HIGHLIGHT_STYLES[bracket-level-1]=fg=blue,bold
-    ZSH_HIGHLIGHT_STYLES[bracket-level-2]=fg=cyan,bold
-    ZSH_HIGHLIGHT_STYLES[bracket-level-3]=fg=magenta,bold
-    ZSH_HIGHLIGHT_STYLES[bracket-level-4]=fg=yellow,bold
-    ZSH_HIGHLIGHT_STYLES[bracket-level-5]=fg=green,bold
+    ZSH_HIGHLIGHT_STYLES[bracket-error]=fg=9,bold
+    ZSH_HIGHLIGHT_STYLES[bracket-level-1]=fg=14,bold
+    ZSH_HIGHLIGHT_STYLES[bracket-level-2]=fg=12,bold
+    ZSH_HIGHLIGHT_STYLES[bracket-level-3]=fg=13,bold
+    ZSH_HIGHLIGHT_STYLES[bracket-level-4]=fg=15,bold
+    ZSH_HIGHLIGHT_STYLES[bracket-level-5]=fg=10,bold
     ZSH_HIGHLIGHT_STYLES[cursor-matchingbracket]=standout
 fi
     fi
@@ -274,7 +279,7 @@ alias l='ls -CF'
 if [ -f /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh ]; then
     . /usr/share/zsh-autosuggestions/zsh-autosuggestions.zsh
     # change suggestion color
-    ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#4a90e2'
+    ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=8'
 fi
 
 # enable command-not-found if installed
@@ -405,7 +410,7 @@ alias bariants='/home/eclypsium/.scripts/build_variants.sh'
 alias ghidra='/home/eclypsium/Documents/ghidra/ghidra_12.0_PUBLIC_20251205/ghidra_12.0_PUBLIC/ghidraRun'
 alias pyghidra='/home/eclypsium/Documents/ghidra/ghidra_11.4.2_PUBLIC/support/pyghidraRun'
 alias joerncpg='/opt/joern/joern-cli/c2cpg.sh -J-Xmx3964m'
-alias oc='/home/eclypsium/.opencode/bin/opencode'
+alias oc='opencode'
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
@@ -441,12 +446,8 @@ zle-line-init() {
 }
 zle -N zle-line-init
 
-if [[ "$ZELLIJ_AUTO_START" != "false" && -z "$GNOME_TERMINAL_SCREEN" && -z "$GNOME_TERMINAL_SERVICE" ]]; then
-  eval "$(zellij setup --generate-auto-start zsh)"
-fi
-
 # opencode
-export PATH=/home/eclypsium/.opencode/bin:$PATH
+export PATH="$HOME/.opencode/bin:$PATH"
 export OLLAMA_HOST=http://localhost:11434
 
 ollama-local() {
@@ -458,3 +459,7 @@ ollama-remote() {
   export OLLAMA_HOST=http://172.16.20.253:11434
   echo "Ollama now using remote at $OLLAMA_HOST"
 }
+
+if [[ "$ZELLIJ_AUTO_START" != "false" && -z "$GNOME_TERMINAL_SCREEN" && -z "$GNOME_TERMINAL_SERVICE" ]]; then
+  eval "$(zellij setup --generate-auto-start zsh)"
+fi

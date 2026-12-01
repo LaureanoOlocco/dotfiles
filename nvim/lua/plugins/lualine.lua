@@ -1,116 +1,133 @@
-local base = {
-  bg = "#181818",
-  bg_alt = "#141414",
-  bg_hi = "#242424",
-  fg = "#D4D4D4",
-  fg_dim = "#A8A8A8",
-  fg_muted = "#7D7D7D",
-}
-
-local terminal = {
-  red = "#FC6B83",
-  green = "#3FA266",
-  blue = "#81A1C1",
-  magenta = "#B48EAD",
-}
-
-local bubbles_theme = {
-  normal = {
-    a = { fg = base.bg, bg = terminal.blue, gui = "bold" },
-    b = { fg = base.fg, bg = base.bg_hi },
-    c = { fg = base.fg_dim, bg = base.bg },
-    x = { fg = base.fg, bg = base.bg },
-    y = { fg = base.fg, bg = base.bg_hi },
-    z = { fg = base.bg, bg = terminal.blue, gui = "bold" },
-  },
-  insert = {
-    a = { fg = base.bg, bg = terminal.green, gui = "bold" },
-    z = { fg = base.bg, bg = terminal.green, gui = "bold" },
-  },
-  visual = {
-    a = { fg = base.bg, bg = terminal.magenta, gui = "bold" },
-    z = { fg = base.bg, bg = terminal.magenta, gui = "bold" },
-  },
-  replace = {
-    a = { fg = base.bg, bg = terminal.red, gui = "bold" },
-    z = { fg = base.bg, bg = terminal.red, gui = "bold" },
-  },
-  inactive = {
-    a = { fg = base.fg_muted, bg = base.bg_alt },
-    b = { fg = base.fg_muted, bg = base.bg_alt },
-    c = { fg = base.fg_muted, bg = base.bg_alt },
-    x = { fg = base.fg_muted, bg = base.bg_alt },
-    y = { fg = base.fg_muted, bg = base.bg_alt },
-    z = { fg = base.fg_muted, bg = base.bg_alt },
-  },
-}
-
 return {
   "nvim-lualine/lualine.nvim",
   event = "VeryLazy",
-  opts = {
-    options = {
-      theme = bubbles_theme,
-      section_separators = { left = "", right = "" },
-      component_separators = "",
-      globalstatus = true,
-    },
-    sections = {
-      lualine_a = {
-        { "mode", separator = { left = "" }, right_padding = 1 },
+  opts = function()
+    local mercury = {
+      base = "#171721",
+      surface = "#232334",
+      surface2 = "#2D2D42",
+      text = "#DDDDE5",
+      muted = "#9D9DA8",
+      primary = "#8DA4F5",
+      success = "#77C599",
+      warning = "#FC9B6F",
+      error = "#FC92B4",
+      info = "#77BECF",
+    }
+
+    local mercury_theme = {
+      normal = {
+        a = { fg = mercury.base, bg = mercury.primary, gui = "bold" },
+        b = { fg = mercury.text, bg = mercury.surface2 },
+        c = { fg = mercury.text, bg = mercury.surface },
       },
-      lualine_b = {
-        { "branch", icon = "" },
+      insert = {
+        a = { fg = mercury.base, bg = mercury.success, gui = "bold" },
+        b = { fg = mercury.text, bg = mercury.surface2 },
+        c = { fg = mercury.text, bg = mercury.surface },
       },
-      lualine_c = {
-        {
-          "filename",
-          path = 0,
-          symbols = {
-            modified = "●",
-            readonly = "",
-            unnamed = "",
+      visual = {
+        a = { fg = mercury.base, bg = mercury.warning, gui = "bold" },
+        b = { fg = mercury.text, bg = mercury.surface2 },
+        c = { fg = mercury.text, bg = mercury.surface },
+      },
+      replace = {
+        a = { fg = mercury.base, bg = mercury.error, gui = "bold" },
+        b = { fg = mercury.text, bg = mercury.surface2 },
+        c = { fg = mercury.text, bg = mercury.surface },
+      },
+      command = {
+        a = { fg = mercury.base, bg = mercury.info, gui = "bold" },
+        b = { fg = mercury.text, bg = mercury.surface2 },
+        c = { fg = mercury.text, bg = mercury.surface },
+      },
+      inactive = {
+        a = { fg = mercury.muted, bg = mercury.surface, gui = "bold" },
+        b = { fg = mercury.muted, bg = mercury.surface },
+        c = { fg = mercury.muted, bg = mercury.surface },
+      },
+    }
+
+    local function lsp_clients()
+      local clients = vim.lsp.get_clients({ bufnr = 0 })
+      if #clients == 0 then return "" end
+
+      local names = {}
+      for _, client in ipairs(clients) do
+        if client.name ~= "null-ls" then table.insert(names, client.name) end
+      end
+      if #names == 0 then return "" end
+
+      return "  " .. table.concat(names, ",")
+    end
+
+    return {
+      options = {
+        theme = mercury_theme,
+        section_separators = { left = "", right = "" },
+        component_separators = "",
+        globalstatus = true,
+        disabled_filetypes = {
+          statusline = { "dashboard", "alpha", "snacks_dashboard" },
+        },
+      },
+      sections = {
+        lualine_a = {
+          { "mode", separator = { left = "" }, right_padding = 1 },
+        },
+        lualine_b = {
+          { "branch", icon = "" },
+          {
+            "diff",
+            symbols = {
+              added = " ",
+              modified = " ",
+              removed = " ",
+            },
           },
         },
-        {
-          "diagnostics",
-          sources = { "nvim_lsp" },
-          symbols = {
-            error = " ",
-            warn = " ",
-            info = " ",
-            hint = "󰌵 ",
+        lualine_c = {
+          {
+            "filename",
+            path = 1,
+            symbols = {
+              modified = " ●",
+              readonly = " 󰌾",
+              unnamed = "[No Name]",
+            },
           },
         },
-      },
-      lualine_x = {
-        { "filetype", icon_only = false },
-      },
-      lualine_y = {
-        {
-          "diff",
-          symbols = {
-            added = " ",
-            modified = " ",
-            removed = " ",
+        lualine_x = {
+          {
+            "diagnostics",
+            sources = { "nvim_lsp" },
+            symbols = {
+              error = " ",
+              warn = " ",
+              info = " ",
+              hint = "󰌵 ",
+            },
           },
+          { lsp_clients, color = { gui = "italic" } },
+          { "filetype", icon_only = false },
+        },
+        lualine_y = {
+          { "progress" },
+        },
+        lualine_z = {
+          { "location", separator = { right = "" }, left_padding = 1 },
         },
       },
-      lualine_z = {
-        { "filesize", icon = "󰆼", separator = { right = "" }, left_padding = 1 },
+      inactive_sections = {
+        lualine_a = {
+          { "filename", path = 1, separator = { left = "", right = "" } },
+        },
+        lualine_b = {},
+        lualine_c = {},
+        lualine_x = {},
+        lualine_y = {},
+        lualine_z = {},
       },
-    },
-    inactive_sections = {
-      lualine_a = {
-        { "filename", separator = { left = "", right = "" } },
-      },
-      lualine_b = {},
-      lualine_c = {},
-      lualine_x = {},
-      lualine_y = {},
-      lualine_z = {
-        { "filesize", icon = "󰆼", separator = { left = "", right = "" } },
-      },
-    },
-  },
+    }
+  end,
 }

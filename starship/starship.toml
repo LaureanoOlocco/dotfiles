@@ -1,160 +1,326 @@
-palette = "cursor_dark"
-add_newline = false
+add_newline = true
+palette = "aurean_nord"
 
 format = """
-[╭─░▒▓](blue)\
-[  ](bg:blue fg:base)\
-[](bg:panel fg:blue)\
+[](#1f0385)\
+$os\
+[](bg:#100151 fg:#1f0385)\
+$username[@](bg:#100151 fg:#f4f7ff)$hostname\
+[](bg:#0c013b fg:#100151)\
 $directory\
-[ ](fg:panel  bg:blue)\
-$git_branch\
-$git_status\
-$git_state\
-[ ](fg:blue bg:none)\
-$fill\
-[](fg:panel bg:none)\
-$python\
-$c\
-$cpp\
-$cmd_duration\
-$status\
-[  ](fg:blue bg:panel)\
-$battery\
-[  ](fg:blue_soft bg:panel)\
-$time\
-[](fg:panel)\
-[ ](fg:panel)\
-\n$character"""
+$custom\
+([](bg:#4a4eb4 fg:#0c013b)$git_branch$git_commit$git_state$git_status$python[](fg:#4a4eb4))\
+$line_break\
+$character
+"""
 
-[palettes.cursor_dark]
-base = "#181818"
-panel = "#242424"
-panel_soft = "#1d1d1d"
-text = "#D4D4D4"
-muted = "#8E8E8E"
-blue = "#81A1C1"
-blue_soft = "#87A6C4"
-green = "#70B489"
-yellow = "#F1B467"
-yellow_soft = "#EBC88D"
-red = "#FC6B83"
-red_soft = "#F14C4C"
-magenta = "#B48EAD"
-cyan = "#88C0D0"
+# EXCLUDED
+# localip, shlvl, singularity, kubernetes, docker_context, cloud modules,
+# nix/conda/meson/spack, memory_usage, direnv/env_var/custom, jobs/status/shell.
+
+[palettes.aurean_nord]
+base = "#040118"
+blue0 = "#1f0385"
+blue1 = "#100151"
+cyan = "#4a4eb4"
+teal = "#0c013b"
+light = "#86b0f6"
+text = "#f4f7ff"
+muted = "#86b0f6"
+yellow = "#f0c674"
+green = "#8bc48a"
+red = "#e06c75"
+magenta = "#c792ea"
+
+# PROMPT
+# ======
 
 [character]
-success_symbol = "[╰─](bold blue)"
-error_symbol = "[╰─](bold blue)"
-vimcmd_symbol = "[╰─](bold yellow)"
-[fill]
-symbol = "─"
-style = "muted"
+success_symbol = "[❯](bold #ffffff) "
+error_symbol = "[❯](bold #ffffff) "
+vimcmd_symbol = "[❮](bold #ffffff) "
 
+[cmd_duration]
+disabled = true
+min_time = 250
+format = "[ 󰔚 $duration ]($style)"
+style = "fg:#040118 bg:#86b0f6"
+show_milliseconds = true
+
+[sudo]
+disabled = true
+symbol = " "
+style = "fg:#040118 bg:#86b0f6"
+format = "[ $symbol]($style)"
 
 [status]
-disabled = false
-format = "[$symbol]($style)"
-symbol = " "
-success_symbol = " "
-style = "blue_soft bg:panel"
-success_style = "blue_soft bg:panel"
-recognize_signal_code = false
-pipestatus = true
+disabled = true
+
+[fill]
+disabled = true
+
+[custom.dir_end]
+when = "! git rev-parse --is-inside-work-tree >/dev/null 2>&1"
+command = "printf ''"
+style = "fg:#0c013b"
+format = "[$output]($style)"
 
 [time]
-disabled = false
-time_format = "%R"
-style = "bg:panel"
-format = '[[󰀠  ](fg:blue_soft bg:panel)[$time ](fg:cyan bg:panel)]($style)'
+disabled = true
 
+[battery]
+disabled = true
+
+# IDENTITY
+# ========
+
+[os]
+disabled = false
+style = "fg:#f4f7ff bg:#1f0385"
+
+[os.symbols]
+Ubuntu = " "
+Arch = " "
+Debian = " "
+Linux = " "
+
+[username]
+show_always = true
+format = "[ $user]($style)"
+style_user = "fg:#f4f7ff bg:#100151"
+style_root = "fg:#ffffff bg:#100151 bold"
+
+[hostname]
+ssh_only = false
+style = "fg:#f4f7ff bg:#100151"
+format = "[$ssh_symbol$hostname ]($style)"
+ssh_symbol = " "
+
+[shell]
+disabled = true
+
+# PATH
+# ====
 
 [directory]
-style = "fg:text bg:panel"
-format = "[ $path$read_only ]($style)"
-truncation_length = 3
-truncation_symbol = "…/"
+style = "fg:#f4f7ff bg:#0c013b"
+read_only = " "
+format = "[$read_only]($read_only_style)[ $path ]($style)"
+read_only_style = "fg:#ffffff bg:#0c013b bold"
+truncation_length = 0
+truncate_to_repo = false
 home_symbol = "~"
-read_only = " 󰌾"
-read_only_style = "fg:yellow bg:panel"
 
 [directory.substitutions]
 "Documents" = " 󰈙 "
 "Downloads" = "  "
-"Music" = " "
-"Pictures" = " "
+"Music" = "  "
+"Pictures" = "  "
+"Repositories" = "  "
+
+# GIT
+# ===
 
 [git_branch]
-symbol = ""
-style = "bg:blue"
-format = '[[$symbol $branch](fg:base bg:blue)]($style)'
-truncation_length = 20
+format = "[ $symbol$branch(:$remote_branch) ]($style)"
+symbol = " "
+style = "fg:#f4f7ff bg:#4a4eb4"
+truncation_length = 999
 truncation_symbol = "…"
 
+[git_commit]
+style = "fg:#f4f7ff bg:#4a4eb4"
+format = "[ $hash$tag ]($style)"
+tag_disabled = false
+tag_symbol = "  "
+
+[git_state]
+style = "fg:#f4f7ff bg:#4a4eb4"
+format = "[ $state( $progress_current/$progress_total) ]($style)"
+
+[git_metrics]
+disabled = true
+format = "([+$added]($added_style) )([-$deleted]($deleted_style) )"
+added_style = "fg:#8bc48a bg:#4a4eb4"
+deleted_style = "fg:#e06c75 bg:#4a4eb4"
+
 [git_status]
-style = "bg:blue"
-format = '[[( $all_status$ahead_behind )](fg:base bg:blue)]($style)'
+disabled = false
+style = "fg:#f4f7ff bg:#4a4eb4"
+format = "[ $all_status$ahead_behind]($style)"
 stashed = "󰏗 ${count} "
 modified = "󰏫 ${count} "
 untracked = " ${count} "
 deleted = "󰆴 ${count} "
+renamed = ""
 staged = " ${count} "
 ahead = "󰜸 ${count} "
 behind = "󰜯 ${count} "
+diverged = "󰜮 ${ahead_count} 󰜯 ${behind_count} "
 
-[git_state]
-style = "bg:blue"
-format = '[[($state( $progress_current/$progress_total) )](fg:base bg:blue)]($style)'
+# LANGUAGES
+# =========
 
-[nodejs]
-symbol = " "
-style = "bg:panel"
-format = '[[ $symbol ($version) ](fg:green bg:panel)]($style)'
-
-[rust]
-symbol = " "
-style = "bg:panel"
-format = '[[ $symbol ($version) ](fg:yellow bg:panel)]($style)'
-
-[golang]
-symbol = " "
-style = "bg:panel"
-format = '[[ $symbol ($version) ](fg:cyan bg:panel)]($style)'
-
-[php]
-symbol = " "
-style = "bg:panel"
-format = '[[ $symbol ($version) ](fg:magenta bg:panel)]($style)'
-
-[python]
-symbol = " "
-style = "bg:panel"
-format = '[[ $symbol ($version) (\($virtualenv\)) ](fg:yellow_soft bg:panel)[ ](fg:blue bg:panel)]($style)'
+[package]
+symbol = "󰏗 "
+format = "[ $symbol$version ]($style)"
+style = "fg:light bg:teal"
 
 [c]
 symbol = " "
-style = "bg:panel"
-format = '[[ $symbol($version) ](fg:blue bg:panel)[ ](fg:blue bg:panel)]($style)'
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
 
-[cpp]
-symbol = " "
+[cmake]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
 
-[cmd_duration]
-min_time = 500
-format = "[$duration ]($style)"
-style = "yellow_soft bg:panel"
+[dart]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
 
-[battery]
-disabled = false
-format = '[[ $symbol$percentage ](fg:blue_soft bg:panel)]($style)'
+[deno]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
 
-[[battery.display]]
-threshold = 20
-style = 'fg:red bg:panel'
+[dotnet]
+symbol = "󰪮 "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
 
-[[battery.display]]
-threshold = 60
-style = 'fg:yellow bg:panel'
+[elixir]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
 
-[[battery.display]]
-threshold = 100
-style = 'fg:green bg:panel'
+[elm]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[erlang]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[gleam]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[golang]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[haskell]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[helm]
+symbol = "⎈ "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[java]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[julia]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[kotlin]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[gradle]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[lua]
+symbol = "󰢱 "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[nodejs]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[perl]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[php]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[python]
+symbol = " "
+format = '[ $symbol$virtualenv $version ]($style)'
+style = "fg:#f4f7ff bg:#4a4eb4"
+detect_extensions = []
+detect_files = []
+detect_folders = []
+
+[ruby]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[rust]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[scala]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[swift]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[terraform]
+symbol = "󱁢 "
+format = "[ $symbol$workspace ]($style)"
+style = "fg:light bg:teal"
+
+[typst]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+[zig]
+symbol = " "
+format = "[ $symbol($version )]($style)"
+style = "fg:light bg:teal"
+
+# Keep noisy modules out unless explicitly needed.
+[aws]
+disabled = true
+
+[gcloud]
+disabled = true
+
+[azure]
+disabled = true
+
+[docker_context]
+disabled = true
+
+[kubernetes]
+disabled = true
