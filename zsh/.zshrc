@@ -282,7 +282,7 @@ if [ -f /etc/zsh_command_not_found ]; then
     . /etc/zsh_command_not_found
 fi
 
-alias ls='lsd'
+alias ll="env LS_COLORS='di=1;38;2;88;166;255:ln=38;2;188;140;255:or=38;2;248;81;73:mi=38;2;248;81;73:ex=1;38;2;63;185;80:*.sh=38;2;63;185;80:*.bash=38;2;63;185;80:*.zsh=38;2;63;185;80:*.gz=38;2;210;153;34:*.zip=38;2;210;153;34:*.xz=38;2;210;153;34:*.json=38;2;188;140;255:*.log=38;2;139;148;158' lsd --config-file '$HOME/.config/lsd/ll.yaml' --group-dirs first --sort time --long --date relative --git"
 alias cat='batcat --paging=never'
 alias nano='micro'
 export JAVA_HOME=/opt/temurin/jdk-21.0.7+6
